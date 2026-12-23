@@ -305,7 +305,338 @@
      */
     const KNOWN_SYSTEMS = ['SIGA', 'SISE', 'PEGA', 'PCCOM'];
 
-    // ... existing code ...
+    /**
+     * Base de dados completa dos 20 tópicos da FAQ
+     */
+    const FAQ_DATA = [
+      {
+        id: 1,
+        category: 'abertura',
+        categoryLabel: 'Abertura de Sinistro e Envio de Documentos',
+        question: 'Como orientar o cliente que deseja abrir um sinistro?',
+        listType: 'ul',
+        items: [
+          'Identifique o seguro e a cobertura relacionada à solicitação.',
+          'Consulte o procedimento de abertura disponível no SIGA.',
+          'Oriente sobre o canal correto para a abertura.',
+          'Esclareça os critérios após a abertura, como cadastro e como o cliente poderá acompanhar a solicitação.'
+        ],
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Abertura do sinistro vida e previdência'
+      },
+      {
+        id: 2,
+        category: 'abertura',
+        categoryLabel: 'Abertura de Sinistro e Envio de Documentos',
+        question: 'Onde o cliente deve anexar os documentos do sinistro?',
+        intro: 'Consulte o procedimento correspondente no SIGA antes de instruir o cliente.',
+        listType: 'ul',
+        items: [
+          'Informe que o mesmo só poderá anexar as documentações após o cadastro completo dos beneficiários.',
+          'O anexo deve ser feito de acordo com a solicitação em amarelo.',
+          'Explique como acessar o ambiente de envio.'
+        ],
+        callout: {
+          type: 'warning',
+          label: 'Atenção',
+          text: 'Não basta informar apenas onde anexar. Certifique-se de que o cliente compreendeu todo o procedimento.'
+        },
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento'
+      },
+      {
+        id: 3,
+        category: 'acompanhamento',
+        categoryLabel: 'Acompanhamento, Prazos e Pendências Documentais',
+        question: 'Como verificar se os documentos foram recebidos?',
+        intro: 'Consulte o histórico do sinistro e verifique:',
+        listType: 'ul',
+        items: [
+          'Se o documento consta no processo.',
+          'A data de recebimento registrada.',
+          'O status da documentação.',
+          'A existência de pendências relacionadas ao arquivo.'
+        ],
+        callout: {
+          type: 'info',
+          label: 'Importante',
+          text: 'O envio do documento não significa necessariamente que ele foi recebido, validado ou aprovado.'
+        },
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento'
+      },
+      {
+        id: 4,
+        category: 'acompanhamento',
+        categoryLabel: 'Acompanhamento, Prazos e Pendências Documentais',
+        question: 'Como identificar se um documento foi aprovado ou reprovado?',
+        intro: 'Verifique o status individual da documentação e, quando disponível, o motivo da reprovação.\nCaso esteja reprovado:',
+        listType: 'ol',
+        items: [
+          'Identifique qual documento apresenta inconsistência.',
+          'Consulte o motivo registrado.',
+          'Verifique qual correção é necessária.',
+          'Oriente o cliente sobre como regularizar a pendência.'
+        ],
+        callout: {
+          type: 'warning',
+          label: 'Obs.',
+          text: 'Não oriente um novo envio sem compreender o motivo da reprovação.'
+        },
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento'
+      },
+      {
+        id: 5,
+        category: 'acompanhamento',
+        categoryLabel: 'Acompanhamento, Prazos e Pendências Documentais',
+        question: 'Por que um documento já encaminhado está sendo solicitado novamente?',
+        intro: 'Uma nova solicitação pode estar relacionada a:',
+        listType: 'ol',
+        items: [
+          'Documento incompleto ou ilegível (o que acontece muito com documentações médicas).',
+          'Informações insuficientes para análise.',
+          'Necessidade de documentação complementar.',
+          'Divergências identificadas na avaliação.'
+        ],
+        callout: {
+          type: 'info',
+          label: 'Obs.',
+          text: 'Consulte o histórico antes de solicitar novamente o documento. Se houver registro de recebimento anterior, verifique a justificativa da nova solicitação.'
+        }
+      },
+      {
+        id: 6,
+        category: 'acompanhamento',
+        categoryLabel: 'Acompanhamento, Prazos e Pendências Documentais',
+        question: 'Quando começa a contar o prazo de análise do sinistro?',
+        intro: 'Consulte no SIGA a regra de contagem aplicável ao processo e verifique:',
+        listType: 'ul',
+        items: [
+          'Data de recebimento da documentação.',
+          'Existência de pendências.',
+          'Prazo aplicável à análise.'
+        ],
+        callout: {
+          type: 'info',
+          label: 'Obs.',
+          text: 'Atente-se aos produtos e verifique o andamento pela aba Regulação do SISE.'
+        },
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento > Prazos'
+      },
+      {
+        id: 7,
+        category: 'acompanhamento',
+        categoryLabel: 'Acompanhamento, Prazos e Pendências Documentais',
+        question: 'Por que o sinistro permanece pendente mesmo após o envio de todos os documentos?',
+        intro: 'Verifique se:',
+        listType: 'ul',
+        items: [
+          'Todos os documentos foram efetivamente recebidos.',
+          'A documentação foi aprovada.',
+          'Existe alguma pendência complementar.',
+          'O processo aguarda avaliação médica ou análise interna.',
+          'O status apresentado está atualizado.'
+        ],
+        callout: {
+          type: 'info',
+          label: 'Obs.',
+          text: 'Se houver pendências, o cliente deve ser informado do motivo. Acesse a aba de Regulação para acompanhar as atualizações e o andamento.'
+        },
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento > Prazos'
+      },
+      {
+        id: 8,
+        category: 'acompanhamento',
+        categoryLabel: 'Acompanhamento, Prazos e Pendências Documentais',
+        question: 'O que fazer quando o prontuário médico é reprovado?',
+        listType: 'ul',
+        items: [
+          'Consulte o motivo da reprovação.',
+          'Verifique se a pendência está relacionada à legibilidade ou ao conteúdo do documento.',
+          'Identifique se existe solicitação de informações complementares.',
+          'Oriente o cliente conforme a exigência registrada.'
+        ],
+        callout: {
+          type: 'warning',
+          label: 'Atenção',
+          text: 'Não solicite um novo prontuário sem verificar o motivo da reprovação anterior.'
+        },
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento > Prazos'
+      },
+      {
+        id: 9,
+        category: 'acompanhamento',
+        categoryLabel: 'Acompanhamento, Prazos e Pendências Documentais',
+        question: 'Como proceder quando o cliente relata que aguarda há meses pela conclusão do sinistro?',
+        listType: 'ol',
+        items: [
+          'Consulte a data de abertura do processo.',
+          'Verifique o histórico de movimentações.',
+          'Identifique as pendências anteriores e atuais.',
+          'Confirme se existem documentos solicitados repetidamente.',
+          'Verifique o prazo aplicável e eventuais atrasos.',
+          'Realize o encaminhamento previsto no SIGA, quando necessário.'
+        ],
+        scriptExample: 'Compreendo sua preocupação, principalmente pelo tempo de espera. Vou verificar o histórico da solicitação e identificar o que está impedindo a continuidade da análise, para orientar você da forma mais clara possível.',
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento > Prazos'
+      },
+      {
+        id: 10,
+        category: 'status',
+        categoryLabel: 'Status, Pagamento e Indenização',
+        question: 'Como verificar se o sinistro foi aprovado?',
+        intro: 'Informe exclusivamente o status exibido no Portal de Sinistro. Não forneça informações adicionais sobre análises internas ou pareceres que não estejam refletidos no portal.\nPasse para o cliente se o processo está:',
+        listType: 'ul',
+        items: [
+          'Em análise',
+          'Concluído',
+          'Em ação judicial',
+          'Aguardando documentos'
+        ],
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Status do aviso'
+      },
+      {
+        id: 11,
+        category: 'status',
+        categoryLabel: 'Status, Pagamento e Indenização',
+        question: 'O cliente recebeu um e-mail informando que o sinistro foi finalizado, mas não recebeu o pagamento. Como orientar?',
+        intro: 'Verifique:',
+        listType: 'ul',
+        items: [
+          'O status do sinistro.',
+          'Se houve algum problema com pagamento (acesse o SISE para identificar também).',
+          'Se há alguma pendência bancária registrada.'
+        ],
+        callout: {
+          type: 'warning',
+          label: 'Obs.',
+          text: 'Nunca confirme que o cliente recebeu apenas porque o processo consta como concluído ou que o pagamento está aprovado.'
+        }
+      },
+      {
+        id: 12,
+        category: 'status',
+        categoryLabel: 'Status, Pagamento e Indenização',
+        question: 'Como verificar se todos os beneficiários receberam a indenização?',
+        intro: 'Consulte as informações de pagamento disponíveis para cada beneficiário no SISE, respeitando as regras de identificação, autorização e sigilo.',
+        callout: {
+          type: 'info',
+          label: 'Importante',
+          text: 'O pagamento realizado a um beneficiário não confirma automaticamente os demais, pois a análise é individual.'
+        }
+      },
+      {
+        id: 13,
+        category: 'status',
+        categoryLabel: 'Status, Pagamento e Indenização',
+        question: 'Por que existem vários protocolos relacionados ao mesmo segurado?',
+        intro: 'Verifique se os protocolos correspondem a:',
+        listType: 'ul',
+        items: [
+          'Solicitações distintas.',
+          'Aberturas independentes.',
+          'Demandas de beneficiários diferentes.',
+          'Possíveis duplicidades.'
+        ]
+      },
+      {
+        id: 14,
+        category: 'status',
+        categoryLabel: 'Status, Pagamento e Indenização',
+        question: 'Qual é o prazo para disponibilização da indenização?',
+        intro: 'Antes de informar o prazo:',
+        listType: 'ol',
+        items: [
+          'Confirme o status do sinistro.',
+          'Acesse a aba Regulação para auxiliar no andamento.',
+          'Confirme o prazo previsto no procedimento.',
+          'Oriente sobre o acompanhamento.'
+        ],
+        callout: {
+          type: 'info',
+          label: 'Obs.',
+          text: 'O beneficiário tem acesso se o pagamento foi feito no próprio portal.'
+        },
+        sigaPath: 'Processo de sinistro > Conteúdo da matéria > Acompanhamento > Passo a passo para acompanhamento > Prazos'
+      },
+      {
+        id: 15,
+        category: 'status',
+        categoryLabel: 'Status, Pagamento e Indenização',
+        question: 'O que fazer quando um beneficiário recebeu e outro ainda não?',
+        intro: 'Verifique individualmente a situação do beneficiário, conforme as permissões, e confirme se existe:',
+        listType: 'ul',
+        items: [
+          'Pendência documental.',
+          'Análise individual em andamento.',
+          'Inconsistência registrada.',
+          'Necessidade de atuação da área responsável.'
+        ],
+        callout: {
+          type: 'warning',
+          label: 'Ponto de atenção',
+          text: 'Não utilize a situação de um beneficiário para garantir o pagamento de outro.'
+        }
+      },
+      {
+        id: 16,
+        category: 'apolice',
+        categoryLabel: 'Apólice, Coberturas, Beneficiários e Reclamante',
+        question: 'Como consultar quando começou a vigência do seguro?',
+        intro: 'Localize o seguro correto e confirme com o segurado. Verifique através do PCCOM o início da vigência ou através do SISE na consulta geral.',
+        callout: {
+          type: 'warning',
+          label: 'Atenção',
+          text: 'Não confunda a data de contratação com o início efetivo da vigência.'
+        }
+      },
+      {
+        id: 17,
+        category: 'apolice',
+        categoryLabel: 'Apólice, Coberturas, Beneficiários e Reclamante',
+        question: 'Como identificar quais coberturas estão contratadas?',
+        intro: 'Consulte através do PEGA e da apólice quais são as coberturas. Para as regras de cada cobertura, acesse as Condições Gerais da apólice.',
+        callout: {
+          type: 'warning',
+          label: 'Importante',
+          text: 'Não apresente uma cobertura como garantida apenas por fazer parte das opções comercializadas no produto. Tome cuidado ao passar informação de cobertura, pois trata-se de um valor aproximado.'
+        }
+      },
+      {
+        id: 18,
+        category: 'apolice',
+        categoryLabel: 'Apólice, Coberturas, Beneficiários e Reclamante',
+        question: 'Como verificar quem são os beneficiários do seguro?',
+        intro: 'Consulte as informações disponíveis na apólice e no PEGA.',
+        callout: {
+          type: 'warning',
+          label: 'Atenção',
+          text: 'A identificação de beneficiários deve respeitar os procedimentos de segurança e sigilo das informações.'
+        }
+      },
+      {
+        id: 19,
+        category: 'apolice',
+        categoryLabel: 'Apólice, Coberturas, Beneficiários e Reclamante',
+        question: 'Como orientar sobre a alteração de beneficiários?',
+        listType: 'ul',
+        items: [
+          'Confirme se está falando com o segurado.',
+          'Identifique os canais disponíveis para o procedimento.',
+          'Esclareça as condições e como todo o procedimento pode ser feito.'
+        ],
+        callout: {
+          type: 'warning',
+          label: 'Atenção',
+          text: 'O formulário só é orientado ao cliente em casos de exceções; a prioridade é sempre a orientação aos canais digitais.'
+        }
+      },
+      {
+        id: 20,
+        category: 'apolice',
+        categoryLabel: 'Apólice, Coberturas, Beneficiários e Reclamante',
+        question: 'Quem pode solicitar a indenização em caso de falecimento?',
+        intro: 'Qualquer pessoa pode abrir o sinistro, mas devemos orientar o cliente que, ao se tornar reclamante, será o responsável por todo o procedimento e pelas informações do processo.'
+      }
+    ];
+
     // Estado da aplicação
     let activeCategory = 'all';
     let searchQuery = '';
@@ -342,7 +673,125 @@
       return KNOWN_SYSTEMS.filter(sys => fullText.includes(sys));
     }
 
-    // ... existing code ...
+    /**
+     * Remove acentos e converte para minúsculas para facilitar a busca
+     */
+    function normalizeText(str) {
+      return (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase();
+    }
+
+    /**
+     * Escapa caracteres especiais de HTML
+     */
+    function escapeHtml(str) {
+      return (str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Escapa caracteres especiais de Regex
+     */
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    /**
+     * Destaca o termo pesquisado no texto exibido
+     */
+    function highlightText(text, query) {
+      const safeText = escapeHtml(text);
+      const trimmed = (query || '').trim();
+      if (!trimmed) return safeText;
+
+      try {
+        const regex = new RegExp(`(${escapeRegExp(trimmed)})`, 'gi');
+        return safeText.replace(regex, '<mark>$1</mark>');
+      } catch (e) {
+        return safeText;
+      }
+    }
+
+    /**
+     * Filtra os itens da FAQ por categoria e termo de busca
+     */
+    function getFilteredItems() {
+      const normalizedQuery = normalizeText(searchQuery.trim());
+
+      return FAQ_DATA.filter(item => {
+        const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+        if (!matchesCategory) return false;
+        if (!normalizedQuery) return true;
+
+        const searchableContent = normalizeText([
+          String(item.id),
+          item.categoryLabel,
+          item.question,
+          item.intro || '',
+          ...(item.items || []),
+          item.callout ? `${item.callout.label} ${item.callout.text}` : '',
+          item.scriptExample || '',
+          item.sigaPath || '',
+          ...extractSystems(item)
+        ].join(' '));
+
+        return searchableContent.includes(normalizedQuery);
+      });
+    }
+
+    /**
+     * Exibe notificação flutuante (toast)
+     */
+    function showToast(message) {
+      toastMessageEl.textContent = message;
+      toastEl.classList.remove('translate-y-20', 'opacity-0');
+      toastEl.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('translate-y-0', 'opacity-100');
+        toastEl.classList.add('translate-y-20', 'opacity-0');
+      }, 2600);
+    }
+
+    /**
+     * Copia texto para a área de transferência de forma compatível com iframes
+     */
+    function copyToClipboard(text, btn, defaultLabel, toastMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        showToast(toastMsg || 'Copiado para a área de transferência!');
+
+        if (btn) {
+          const span = btn.querySelector('span');
+          if (span) {
+            span.textContent = 'Copiado!';
+            setTimeout(() => {
+              span.textContent = defaultLabel;
+            }, 1800);
+          }
+        }
+      } catch (err) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+    }
+
     /**
      * Renderiza os botões (pills) de categorias com contadores
      */
@@ -602,7 +1051,40 @@
       });
     }
 
-    // ... existing code ...
+    // Busca em tempo real
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', searchQuery.trim().length === 0);
+
+      // Ao pesquisar, expande automaticamente os resultados encontrados
+      if (searchQuery.trim().length > 0) {
+        const matches = getFilteredItems();
+        expandedIds = new Set(matches.map(item => item.id));
+      }
+      renderFAQ();
+    });
+
+    // Limpar busca
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      expandedIds = new Set([1]);
+      renderFAQ();
+      searchInput.focus();
+    });
+
+    // Resetar busca e filtros no estado vazio
+    resetFiltersBtn.addEventListener('click', () => {
+      searchQuery = '';
+      activeCategory = 'all';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      expandedIds = new Set([1]);
+      renderCategories();
+      renderFAQ();
+    });
+
     // Botão Expandir Todas
     expandAllBtn.addEventListener('click', () => {
       const filteredItems = getFilteredItems();
