@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bradesco Vida e Previdência — FAQ de Atendimento e Sinistros</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fontes Montserrat (títulos) e Inter (corpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            bradesco: {
+              red: '#CC092F',
+              bright: '#E1173F',
+              magenta: '#B41A83',
+              dark: '#222222',
+              gray: '#4D4E53',
+              bg: '#F4F5F7',
+              soft: '#FFF0F3',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Transição suave para o acordeão */
+    .accordion-content {
+      transition: all 0.2s ease-in-out;
+    }
+    /* Destaque de texto pesquisado */
+    mark {
+      background-color: #ffe4e8;
+      color: #9f0624;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-bradesco-bg text-bradesco-dark font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Cabeçalho Institucional Bradesco -->
+  <header class="bg-gradient-to-r from-[#CC092F] via-[#E1173F] to-[#B41A83] text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+        <div class="flex items-start gap-4">
+          <!-- Ícone geométrico estilizado remetendo à árvore/marca Bradesco -->
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 text-white" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Copa estilizada em arcos concêntricos -->
+              <path d="M10 26C10 18.268 16.268 12 24 12C31.732 12 38 18.268 38 26" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M16 26C16 21.5817 19.5817 18 24 18C28.4183 18 32 21.5817 32 26" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Tronco geométrico duplo -->
+              <path d="M21.5 26V36" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M26.5 26V36" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+              <!-- Base -->
+              <path d="M17 36H31" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+            </svg>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold tracking-wide text-white mb-2.5">
+              <span class="w-2 h-2 rounded-full bg-white"></span>
+              Bradesco Seguros • Central de Atendimento
+            </div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+              Bradesco Vida e Previdência — FAQ de Atendimento e Sinistros
+            </h1>
+            <p class="mt-1.5 text-sm sm:text-base text-white/90 max-w-2xl">
+              Guia operacional de consulta rápida para abertura, prazos, pendências documentais, pagamentos e caminhos no SIGA.
+            </p>
+          </div>
+        </div>
+
+        <!-- Indicadores rápidos -->
+        <div class="flex items-center gap-3 self-start md:self-center">
+          <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2.5 text-center min-w-[82px]">
+            <span class="block font-display text-xl font-bold text-white leading-none">20</span>
+            <span class="text-xs text-white/85">Tópicos</span>
+          </div>
+          <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-2.5 text-center min-w-[82px]">
+            <span class="block font-display text-xl font-bold text-white leading-none">5</span>
+            <span class="text-xs text-white/85">Alertas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de Busca em Tempo Real -->
+      <div class="mt-6 relative max-w-3xl">
+        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+          <svg class="h-5 w-5 text-bradesco-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar por pergunta, sistema (SIGA, SISE, PEGA, PCCOM), prazo ou palavra-chave..."
+          class="block w-full pl-11 pr-12 py-3.5 bg-white text-bradesco-dark placeholder-slate-400 rounded-xl shadow-lg border-0 focus:ring-2 focus:ring-white/80 focus:outline-none text-sm sm:text-base"
+          aria-label="Buscar na FAQ"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-bradesco-red transition-colors cursor-pointer"
+          title="Limpar busca"
+          aria-label="Limpar busca"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    
+    <!-- Barra de Filtros por Categoria (Pills) -->
+    <div class="mb-6">
+      <div id="categoryFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar por categoria">
+        <!-- Botões renderizados via JS -->
+      </div>
+    </div>
+
+    <!-- Layout Principal: Coluna Esquerda (FAQ) + Coluna Direita (Painel de Alertas) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+      
+      <!-- Coluna da FAQ (8 colunas em desktop) -->
+      <section class="lg:col-span-8 space-y-4">
+        
+        <!-- Barra de Controle: Contador de Resultados + Botões Expandir/Recolher -->
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-3 rounded-xl border border-gray-200 shadow-xs">
+          <div class="text-sm text-bradesco-gray font-medium" id="resultsCounter">
+            Exibindo <span class="font-bold text-bradesco-red">20</span> de 20 tópicos
+          </div>
+          <div id="accordionControls" class="flex items-center gap-2">
+            <button
+              id="expandAllBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-bradesco-red bg-bradesco-soft hover:bg-[#ffe1e7] border border-[#f8c4cf] transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+              </svg>
+              <span>Expandir todas</span>
+            </button>
+            <button
+              id="collapseAllBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-bradesco-gray bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+              </svg>
+              <span>Recolher todas</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Perguntas (Acordeão) -->
+        <div id="faqList" class="space-y-3">
+          <!-- Itens renderizados via JS -->
+        </div>
+
+        <!-- Estado Vazio (quando a busca não encontra nada) -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-gray-200 p-10 text-center shadow-xs">
+          <div class="w-14 h-14 bg-bradesco-soft rounded-full flex items-center justify-center mx-auto mb-4">
+            <svg class="w-7 h-7 text-bradesco-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-bold text-bradesco-dark">Nenhum resultado encontrado</h3>
+          <p class="text-sm text-bradesco-gray mt-1 max-w-md mx-auto">
+            Não encontramos nenhum tópico correspondente à sua busca. Tente usar termos mais curtos ou limpe os filtros.
+          </p>
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-bradesco-red hover:bg-[#a80726] text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+          >
+            Limpar busca e filtros
+          </button>
+        </div>
+      </section>
+
+      <!-- Coluna Lateral Fixa: 5 Alertas Importantes (4 colunas em desktop) -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-6">
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+          <!-- Cabeçalho do Painel de Alertas -->
+          <div class="bg-gradient-to-r from-[#CC092F] to-[#B41A83] px-5 py-4 text-white flex items-center gap-3">
+            <div class="bg-white/20 p-2 rounded-xl shrink-0">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-base leading-tight">5 Alertas Importantes</h2>
+              <p class="text-xs text-white/85 mt-0.5">Boas Práticas de Atendimento</p>
+            </div>
+          </div>
+
+          <!-- Lista dos 5 Alertas -->
+          <div class="p-5 space-y-4">
+            <div class="flex gap-3">
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-bradesco-soft text-bradesco-red font-display font-bold text-xs shrink-0 mt-0.5 border border-[#f8c4cf]">1</span>
+              <div class="text-sm text-bradesco-gray leading-relaxed">
+                <strong class="text-bradesco-dark block mb-0.5">Consulte antes de orientar</strong>
+                Nunca informe prazos, status ou procedimentos sem antes verificar as informações disponíveis nos sistemas.
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-3.5 flex gap-3">
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-bradesco-soft text-bradesco-red font-display font-bold text-xs shrink-0 mt-0.5 border border-[#f8c4cf]">2</span>
+              <div class="text-sm text-bradesco-gray leading-relaxed">
+                <strong class="text-bradesco-dark block mb-0.5">Não solicite documentos automaticamente</strong>
+                Antes de orientar um novo envio, consulte o histórico e identifique o real motivo da pendência.
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-3.5 flex gap-3">
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-bradesco-soft text-bradesco-red font-display font-bold text-xs shrink-0 mt-0.5 border border-[#f8c4cf]">3</span>
+              <div class="text-sm text-bradesco-gray leading-relaxed">
+                <strong class="text-bradesco-dark block mb-0.5">Diferencie as etapas do sinistro</strong>
+                Recebimento documental, aprovação, conclusão da análise e pagamento são etapas distintas.
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-3.5 flex gap-3">
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-bradesco-soft text-bradesco-red font-display font-bold text-xs shrink-0 mt-0.5 border border-[#f8c4cf]">4</span>
+              <div class="text-sm text-bradesco-gray leading-relaxed">
+                <strong class="text-bradesco-dark block mb-0.5">Evite encaminhamentos desnecessários</strong>
+                Explore todas as possibilidades de consulta e resolução durante o atendimento, respeitando as atribuições da central.
+              </div>
+            </div>
+
+            <div class="border-t border-gray-100 pt-3.5 flex gap-3">
+              <span class="flex items-center justify-center w-6 h-6 rounded-full bg-bradesco-soft text-bradesco-red font-display font-bold text-xs shrink-0 mt-0.5 border border-[#f8c4cf]">5</span>
+              <div class="text-sm text-bradesco-gray leading-relaxed">
+                <strong class="text-bradesco-dark block mb-0.5">Garanta clareza e empatia nas orientações</strong>
+                O cliente precisa compreender o que está acontecendo, o que ainda falta e qual será o próximo passo — lembrando sempre que se trata de momentos e procedimentos delicados.
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-gray-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-bradesco-gray">
+      <div class="flex items-center gap-2 font-medium text-bradesco-dark">
+        <span class="w-2.5 h-2.5 rounded-full bg-bradesco-red"></span>
+        <span>Bradesco Vida e Previdência • Guia Interno de Atendimento</span>
+      </div>
+      <span>Consulte sempre o SIGA, SISE, PEGA e PCCOM antes de orientar o cliente.</span>
+    </div>
+  </footer>
+
+  <!-- Toast de Notificação (Feedback de Cópia) -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"
+    role="status"
+    aria-live="polite"
+  >
+    <div class="bg-bradesco-dark text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-white/10">
+      <span class="w-5 h-5 rounded-full bg-bradesco-red flex items-center justify-center shrink-0">
+        <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+        </svg>
+      </span>
+      <span id="toastMessage">Copiado para a área de transferência!</span>
+    </div>
+  </div>
+
+  <!-- Script da Aplicação -->
+  <script>
+    /**
+     * Categorias disponíveis para filtro
+     */
+    const CATEGORIES = [
+      { id: 'all', label: 'Todas' },
+      { id: 'abertura', label: 'Abertura de Sinistro e Envio de Documentos' },
+      { id: 'acompanhamento', label: 'Acompanhamento, Prazos e Pendências Documentais' },
+      { id: 'status', label: 'Status, Pagamento e Indenização' },
+      { id: 'apolice', label: 'Apólice, Coberturas, Beneficiários e Reclamante' }
+    ];
+
+    /**
+     * Sistemas rastreados para exibição de tags
+     */
+    const KNOWN_SYSTEMS = ['SIGA', 'SISE', 'PEGA', 'PCCOM'];
+
+    // ... existing code ...
+    // Estado da aplicação
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let expandedIds = new Set([1]); // Começa com o item 1 aberto para facilitar visualização
+
+    // Referências do DOM
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const categoryFiltersEl = document.getElementById('categoryFilters');
+    const faqListEl = document.getElementById('faqList');
+    const emptyStateEl = document.getElementById('emptyState');
+    const resultsCounterEl = document.getElementById('resultsCounter');
+    const accordionControlsEl = document.getElementById('accordionControls');
+    const expandAllBtn = document.getElementById('expandAllBtn');
+    const collapseAllBtn = document.getElementById('collapseAllBtn');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const toastEl = document.getElementById('toast');
+    const toastMessageEl = document.getElementById('toastMessage');
+
+    let toastTimeout = null;
+
+    /**
+     * Detecta automaticamente os sistemas mencionados em um item da FAQ
+     */
+    function extractSystems(item) {
+      const fullText = [
+        item.question,
+        item.intro || '',
+        ...(item.items || []),
+        item.callout ? item.callout.text : '',
+        item.sigaPath ? 'SIGA' : ''
+      ].join(' ').toUpperCase();
+
+      return KNOWN_SYSTEMS.filter(sys => fullText.includes(sys));
+    }
+
+    // ... existing code ...
+    /**
+     * Renderiza os botões (pills) de categorias com contadores
+     */
+    function renderCategories() {
+      categoryFiltersEl.innerHTML = CATEGORIES.map(cat => {
+        const count = cat.id === 'all'
+          ? FAQ_DATA.length
+          : FAQ_DATA.filter(i => i.category === cat.id).length;
+
+        const isActive = activeCategory === cat.id;
+        const activeClasses = isActive
+          ? 'bg-bradesco-red text-white border-bradesco-red shadow-sm'
+          : 'bg-white text-bradesco-gray border-gray-200 hover:border-bradesco-red hover:text-bradesco-red';
+
+        const badgeClasses = isActive
+          ? 'bg-white/20 text-white'
+          : 'bg-gray-100 text-bradesco-gray';
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            data-category="${cat.id}"
+            class="category-pill inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${activeClasses}"
+          >
+            <span>${cat.label}</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeClasses}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Adiciona listeners aos botões de categoria
+      document.querySelectorAll('.category-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category');
+          renderCategories();
+          renderFAQ();
+        });
+      });
+    }
+
+    /**
+     * Renderiza a lista de acordeões da FAQ
+     */
+    function renderFAQ() {
+      const filteredItems = getFilteredItems();
+
+      // Atualiza contador
+      resultsCounterEl.innerHTML = `Exibindo <span class="font-bold text-bradesco-red">${filteredItems.length}</span> de ${FAQ_DATA.length} tópicos`;
+      accordionControlsEl.classList.toggle('hidden', filteredItems.length === 0);
+
+      if (filteredItems.length === 0) {
+        faqListEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      faqListEl.innerHTML = filteredItems.map(item => {
+        const isExpanded = expandedIds.has(item.id);
+        const q = searchQuery;
+        const systems = extractSystems(item);
+
+        // Tags de sistemas (SIGA, SISE, PEGA, PCCOM)
+        const systemsHTML = systems.length > 0
+          ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5">
+              ${systems.map(sys => `
+                <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-gray-100 text-bradesco-dark border border-gray-200">
+                  ${highlightText(sys, q)}
+                </span>
+              `).join('')}
+            </div>`
+          : '';
+
+        // Intro (suporta quebra de linha)
+        const introHTML = item.intro
+          ? item.intro.split('\n').map(p => `<p class="text-sm sm:text-base text-bradesco-gray leading-relaxed mb-3">${highlightText(p, q)}</p>`).join('')
+          : '';
+
+        // Lista (ul ou ol)
+        let listHTML = '';
+        if (item.items && item.items.length > 0) {
+          const listTag = item.listType === 'ol' ? 'ol' : 'ul';
+          const listClass = item.listType === 'ol'
+            ? 'list-decimal list-outside pl-5 space-y-2 text-sm sm:text-base text-bradesco-gray mb-4'
+            : 'list-disc list-outside pl-5 space-y-2 text-sm sm:text-base text-bradesco-gray mb-4 marker:text-bradesco-red';
+
+          listHTML = `
+            <${listTag} class="${listClass}">
+              ${item.items.map(li => `<li class="leading-relaxed">${highlightText(li, q)}</li>`).join('')}
+            </${listTag}>
+          `;
+        }
+
+        // Caixa de Destaque (Atenção / Importante / Obs. / Ponto de atenção)
+        let calloutHTML = '';
+        if (item.callout) {
+          const isWarning = item.callout.type === 'warning';
+          const boxClasses = isWarning
+            ? 'bg-bradesco-soft border-l-4 border-bradesco-red text-bradesco-dark'
+            : 'bg-gray-50 border-l-4 border-bradesco-magenta text-bradesco-dark';
+          const iconColor = isWarning ? 'text-bradesco-red' : 'text-bradesco-magenta';
+          const iconPath = isWarning
+            ? 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z'
+            : 'M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z';
+
+          calloutHTML = `
+            <div class="rounded-r-xl p-3.5 sm:p-4 mb-4 flex gap-3 ${boxClasses}">
+              <svg class="w-5 h-5 shrink-0 mt-0.5 ${iconColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${iconPath}" />
+              </svg>
+              <div class="text-sm leading-relaxed">
+                <span class="font-display font-bold uppercase tracking-wide text-xs block mb-0.5 ${iconColor}">${item.callout.label}</span>
+                <span class="text-bradesco-dark">${highlightText(item.callout.text, q)}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // Caixa Especial: Exemplo de Comunicação (Item 9)
+        let scriptHTML = '';
+        if (item.scriptExample) {
+          scriptHTML = `
+            <div class="bg-[#fdf2f8] border border-[#f5d0e6] rounded-xl p-4 mb-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-display font-bold uppercase tracking-wider text-bradesco-magenta">
+                  <svg class="w-4 h-4 text-bradesco-magenta" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                  </svg>
+                  Exemplo de comunicação
+                </span>
+                <button
+                  type="button"
+                  data-copy-script="${item.id}"
+                  class="copy-script-btn inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-bradesco-soft text-bradesco-red border border-[#f8c4cf] rounded-lg text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                  </svg>
+                  <span>Copiar frase</span>
+                </button>
+              </div>
+              <p class="text-sm text-bradesco-dark italic leading-relaxed bg-white p-3 rounded-lg border border-[#f5d0e6]">
+                "${highlightText(item.scriptExample, q)}"
+              </p>
+            </div>
+          `;
+        }
+
+        // Bloco de Caminho no SIGA
+        let sigaHTML = '';
+        if (item.sigaPath) {
+          sigaHTML = `
+            <div class="bg-bradesco-bg border border-gray-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <svg class="w-4 h-4 text-bradesco-red shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                </svg>
+                <div class="text-xs sm:text-sm min-w-0">
+                  <span class="font-semibold text-bradesco-dark block sm:inline mr-1">Caminho no SIGA:</span>
+                  <span class="text-bradesco-gray font-mono text-xs break-words">${highlightText(item.sigaPath, q)}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-copy-siga="${item.id}"
+                class="copy-siga-btn self-start sm:self-center shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-bradesco-soft hover:text-bradesco-red hover:border-[#f8c4cf] text-bradesco-dark border border-gray-300 rounded-lg text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copiar caminho</span>
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-2xl border ${isExpanded ? 'border-bradesco-red/40 shadow-md' : 'border-gray-200 shadow-xs hover:border-gray-300'} transition-all overflow-hidden">
+            <button
+              type="button"
+              data-accordion-id="${item.id}"
+              aria-expanded="${isExpanded}"
+              class="accordion-trigger w-full text-left px-4 sm:px-5 py-4 flex items-start sm:items-center justify-between gap-3 cursor-pointer focus:outline-none focus:bg-gray-50/80"
+            >
+              <div class="flex items-start gap-3 sm:gap-3.5 min-w-0">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg font-display text-xs font-bold shrink-0 mt-0.5 sm:mt-0 ${isExpanded ? 'bg-bradesco-red text-white' : 'bg-bradesco-soft text-bradesco-red'} transition-colors">
+                  ${item.id}
+                </span>
+                <div class="min-w-0">
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-bradesco-red mb-0.5">
+                    ${item.categoryLabel}
+                  </span>
+                  <h3 class="font-display text-sm sm:text-base font-bold text-bradesco-dark leading-snug">
+                    ${highlightText(item.question, q)}
+                  </h3>
+                  ${systemsHTML}
+                </div>
+              </div>
+              <span class="p-1.5 rounded-lg text-gray-400 shrink-0 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-bradesco-red bg-bradesco-soft' : ''}">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="accordion-content ${isExpanded ? 'block' : 'hidden'} px-4 sm:px-5 pb-5 pt-1 border-t border-gray-100">
+              <div class="pt-3 sm:pl-10">
+                ${introHTML}
+                ${listHTML}
+                ${calloutHTML}
+                ${scriptHTML}
+                ${sigaHTML}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Listeners dos acordeões
+      document.querySelectorAll('.accordion-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-accordion-id'));
+          if (expandedIds.has(id)) {
+            expandedIds.delete(id);
+          } else {
+            expandedIds.add(id);
+          }
+          renderFAQ();
+        });
+      });
+
+      // Listeners dos botões de copiar caminho SIGA
+      document.querySelectorAll('.copy-siga-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = Number(btn.getAttribute('data-copy-siga'));
+          const item = FAQ_DATA.find(i => i.id === id);
+          if (item && item.sigaPath) {
+            copyToClipboard(item.sigaPath, btn, 'Copiar caminho', 'Caminho do SIGA copiado!');
+          }
+        });
+      });
+
+      // Listeners dos botões de copiar frase de comunicação
+      document.querySelectorAll('.copy-script-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = Number(btn.getAttribute('data-copy-script'));
+          const item = FAQ_DATA.find(i => i.id === id);
+          if (item && item.scriptExample) {
+            copyToClipboard(item.scriptExample, btn, 'Copiar frase', 'Frase de atendimento copiada!');
+          }
+        });
+      });
+    }
+
+    // ... existing code ...
+    // Botão Expandir Todas
+    expandAllBtn.addEventListener('click', () => {
+      const filteredItems = getFilteredItems();
+      filteredItems.forEach(item => expandedIds.add(item.id));
+      renderFAQ();
+    });
+
+    // Botão Recolher Todas
+    collapseAllBtn.addEventListener('click', () => {
+      const filteredItems = getFilteredItems();
+      filteredItems.forEach(item => expandedIds.delete(item.id));
+      renderFAQ();
+    });
+
+    // Inicialização
+    renderCategories();
+    renderFAQ();
+  </script>
+</body>
+</html>
